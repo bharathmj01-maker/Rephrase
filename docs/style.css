@@ -1,0 +1,23 @@
+:root { color-scheme: light dark; --page: #f7f2ee; --card: #fffdfb; --text: #2b2b2a; --soft: #64625f; --line: #8b8783; --green: #1f5c4d; --warn: #8a4500; }
+@media (prefers-color-scheme: dark) { :root { --page: #1e1f1e; --card: #2a2b2a; --text: #f1efec; --soft: #b7b3ae; --line: #85817c; --green: #2c7a67; --warn: #ffb870; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.45 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 1rem; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+h1 { font-size: 1.4rem; margin: 0 0 .75rem; }
+#guideName, #status, footer { color: var(--soft); font-size: .9rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 .75rem; display: flex; gap: 1.25rem; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+input[type=radio] { width: 1.1rem; height: 1.1rem; accent-color: var(--green); vertical-align: -2px; }
+textarea { width: 100%; margin: .25rem 0 .75rem; padding: .65rem .75rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+button, .button { display: inline-block; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .5rem 1rem; cursor: pointer; }
+.main { width: 100%; margin-bottom: .75rem; background: var(--green); border-color: var(--green); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible, #guide:focus-visible + * { outline: 3px solid var(--green); outline-offset: 2px; }
+#guide { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#warning { color: var(--warn); font-weight: 600; margin: 0 0 .75rem; }
+progress { width: 100%; accent-color: var(--green); }
+summary { cursor: pointer; padding: .5rem 0; }
+a { color: inherit; }
+footer { margin-top: 1.5rem; }
