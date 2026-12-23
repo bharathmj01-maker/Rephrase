@@ -17,6 +17,9 @@ button:disabled { opacity: .5; cursor: default; }
 :focus-visible, #guide:focus-visible + * { outline: 3px solid var(--green); outline-offset: 2px; }
 #guide { position: absolute; width: 1px; height: 1px; opacity: 0; }
 #warning { color: var(--warn); font-weight: 600; margin: 0 0 .75rem; }
+#reminder { border-left: 3px solid var(--green); padding: .1rem .75rem; margin: 0 0 .75rem; font-size: .9rem; }
+#reminder small { color: var(--soft); }
+#reminder p { margin: 0; white-space: pre-line; }
 progress { width: 100%; accent-color: var(--green); }
 summary { cursor: pointer; padding: .5rem 0; }
 a { color: inherit; }

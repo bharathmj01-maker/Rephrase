@@ -1,5 +1,5 @@
 import { Wllama } from './wllama.js';
-import { british, compare, currency, names } from './checks.js';
+import { british, compare, currency, names, reminders } from './checks.js';
 import * as model from './model.js';
 
 const $ = id => document.getElementById(id), status = t => { $('status').textContent = t; };
@@ -11,9 +11,16 @@ function parseGuide(text) {
   const g = JSON.parse(text), str = s => typeof s === 'string' && s.trim();
   if (!g) return null;
   if (!str(g.notes) || !(g.terms ?? []).every(str) || !(g.examples ?? []).every(e => str(e?.input) && str(e.output) && ['Friendly', 'Professional'].includes(e.style))) throw new Error('not a guide');
+  reminders('', g.reminders); // a mistake in a pattern stops here
+  if (!(g.reminders?.items ?? []).every(i => str(i?.message) && str(i.pattern) && new RegExp(i.pattern))) throw new Error('not a guide');
   return g;
 }
-const showGuide = () => { $('guideName').hidden = $('noGuide').hidden = !guide; };
+const showGuide = () => { $('guideName').hidden = $('noGuide').hidden = !guide; remind(); };
+function remind() {
+  const notes = reminders($('input').value, guide?.reminders);
+  $('reminder').firstElementChild.textContent = `Only you see this. ${guide?.reminders?.title ?? ''}`;
+  $('reminder').lastElementChild.textContent = notes.join('\n'); $('reminder').hidden = !notes.length;
+}
 
 // ---- the AI model: 20 parts, so a broken download carries on where it stopped
 const folder = async () => (await navigator.storage.getDirectory()).getDirectoryHandle(model.name, { create: true });
@@ -129,6 +136,7 @@ async function changeGuide(text) {
 }
 $('go').onclick = rephrase;
 $('input').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!running) rephrase(); } };
+$('input').oninput = remind;
 $('output').oninput = () => { if (!running) { check(); $('copy').disabled = !$('output').value.trim(); } };
 $('copy').onclick = async () => {
   let done = true;
@@ -138,7 +146,7 @@ $('copy').onclick = async () => {
   status('Copied'); getSelection().removeAllRanges();
   // Empties the top box for the next message. The result stays, and so does a new message already being typed.
   if ($('input').value.trim() === checked) $('input').value = '';
-  $('input').focus();
+  remind(); $('input').focus();
 };
 $('guide').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await changeGuide(f.size < 1e6 ? await f.text() : 'too big'); };
 $('noGuide').onclick = () => changeGuide(null);

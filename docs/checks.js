@@ -33,6 +33,12 @@ const spelt = (f, text) => /^\d+$/.test(f) && +f < 13 && new RegExp(`\\b${number
 const only = (a, b) => [...new Map(a.map(f => [f.toLowerCase(), f])).values()].filter(f => !b.some(x => x.toLowerCase() === f.toLowerCase()));
 const fresh = (pattern, from, notIn) => [...new Set((from.match(pattern) ?? []).map(w => w.toLowerCase()))].filter(w => !notIn.toLowerCase().includes(w));
 
+/** Policy notes from the team guide for the words being typed. Only the agent sees them: they never reach the AI. */
+export function reminders(text, list) {
+  const has = p => p && new RegExp(p, 'i').test(text);
+  return !list?.items || has(list.skip) ? [] : list.items.filter(i => has(i.pattern)).slice(0, 2).map(i => i.message);
+}
+
 export function compare(before, after) {
   const a = find(before), b = find(after);
   return {
