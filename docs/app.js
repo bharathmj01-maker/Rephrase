@@ -130,7 +130,16 @@ async function changeGuide(text) {
 $('go').onclick = rephrase;
 $('input').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!running) rephrase(); } };
 $('output').oninput = () => { if (!running) { check(); $('copy').disabled = !$('output').value.trim(); } };
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('output').value.trim()); status('Copied'); } catch { $('output').select(); status('Press Ctrl+C to copy'); } };
+$('copy').onclick = async () => {
+  let done = true;
+  try { await navigator.clipboard.writeText($('output').value.trim()); }
+  catch { $('output').focus(); $('output').select(); done = document.execCommand('copy'); } // some browsers block the first way
+  if (!done) { status('Press Ctrl+C to copy'); return; }
+  status('Copied'); getSelection().removeAllRanges();
+  // Empties the top box for the next message. The result stays, and so does a new message already being typed.
+  if ($('input').value.trim() === checked) $('input').value = '';
+  $('input').focus();
+};
 $('guide').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await changeGuide(f.size < 1e6 ? await f.text() : 'too big'); };
 $('noGuide').onclick = () => changeGuide(null);
 for (const r of document.querySelectorAll('[name=style]')) { r.checked = r.value === (get('style') ?? 'Friendly'); r.onchange = () => { try { localStorage.setItem('style', r.value); } catch { } }; }

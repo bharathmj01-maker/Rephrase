@@ -1,5 +1,5 @@
 // Lets the page use several processor cores, and lets it open without internet. The AI model is stored separately.
-const cache = 'rephrase-1', files = ['./', 'style.css', 'app.js', 'checks.js', 'model.js', 'prompts.json', 'wllama.js', 'wllama.wasm.gz', 'favicon.ico', 'licences.txt'];
+const cache = 'rephrase-2', files = ['./', 'style.css', 'app.js', 'checks.js', 'model.js', 'prompts.json', 'wllama.js', 'wllama.wasm.gz', 'favicon.ico', 'licences.txt'];
 self.addEventListener('install', e => e.waitUntil(caches.open(cache).then(c => c.addAll(files.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(all => Promise.all(all.filter(k => k.startsWith('rephrase-') && k !== cache).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
